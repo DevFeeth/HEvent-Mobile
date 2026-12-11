@@ -10,7 +10,7 @@ const BADGES = {
     PAST: { label: 'Terminé', color: COLORS.navyLight },
 };
 
-export default function MyTicketCard({ ticket, categoryLabel, badge, onShow, onTransfer }) {
+export default function MyTicketCard({ ticket, categoryLabel, badge, onShow }) {
     const { ticket_type: type } = ticket;
     const event = type.event;
     const badgeStyle = badge && BADGES[badge];
@@ -52,12 +52,6 @@ export default function MyTicketCard({ ticket, categoryLabel, badge, onShow, onT
                     >
                         <Text style={styles.primaryText}>Voir le billet</Text>
                     </Pressable>
-                    <Pressable
-                        onPress={onTransfer}
-                        style={({ pressed }) => [styles.button, styles.secondary, pressed && styles.pressed]}
-                    >
-                        <Text style={styles.secondaryText}>Transférer</Text>
-                    </Pressable>
                 </View>
             )}
         </View>
@@ -93,7 +87,5 @@ const styles = StyleSheet.create({
     },
     primary: { backgroundColor: COLORS.navy },
     primaryText: { color: COLORS.white, fontSize: 14, fontWeight: '700' },
-    secondary: { backgroundColor: COLORS.bar },
-    secondaryText: { color: COLORS.text, fontSize: 14, fontWeight: '700' },
     pressed: { opacity: 0.8 },
 });

@@ -5,15 +5,26 @@ import { Ionicons } from '@expo/vector-icons';
 import ErrorPopup from './ErrorPopup';
 import { COLORS } from '../constants/colors';
 import useAddToCalendar from '../hooks/useAddToCalendar';
+import { eventCoords } from '../utils/eventCoords';
+import { openInMaps } from '../utils/openInMaps';
+
+const MAPS_ERROR = {
+    title: 'Carte indisponible',
+    message: "Impossible d'ouvrir l'application de cartes.",
+};
 
 // Bouton ⋮ en haut à droite de l'image d'un événement, avec un petit menu d'actions
 export default function EventMenu({ event, address, top }) {
     const { available, added, addToCalendar, error, clearError } = useAddToCalendar(event, address);
     const [open, setOpen] = useState(false);
+    const [mapsError, setMapsError] = useState(null);
     // Sur iOS, l'écran du calendrier ne peut s'ouvrir qu'une fois le menu fermé (onDismiss)
     const pending = useRef(null);
 
-    if (!available) return null;
+    const coords = Platform.OS !== 'web' ? eventCoords(event) : null;
+    if (!available && !coords) return null;
+
+    const openMaps = () => openInMaps(coords, address ?? event.name).catch(() => setMapsError(MAPS_ERROR));
 
     const run = (action) => {
         setOpen(false);
@@ -47,24 +58,38 @@ export default function EventMenu({ event, address, top }) {
             >
                 <Pressable style={styles.backdrop} onPress={() => setOpen(false)}>
                     <Pressable style={[styles.menu, { top: top + 56 }]} onPress={() => {}}>
-                        <Pressable
-                            onPress={() => run(addToCalendar)}
-                            style={({ pressed }) => [styles.item, pressed && styles.pressed]}
-                        >
-                            <Ionicons
-                                name={added ? 'checkmark-circle' : 'calendar-outline'}
-                                size={20}
-                                color={added ? COLORS.success : COLORS.navy}
-                            />
-                            <Text style={styles.itemText}>
-                                {added ? 'Ajouté au calendrier' : 'Ajouter au calendrier'}
-                            </Text>
-                        </Pressable>
+                        {available && (
+                            <Pressable
+                                onPress={() => run(addToCalendar)}
+                                style={({ pressed }) => [styles.item, pressed && styles.pressed]}
+                            >
+                                <Ionicons
+                                    name={added ? 'checkmark-circle' : 'calendar-outline'}
+                                    size={20}
+                                    color={added ? COLORS.success : COLORS.navy}
+                                />
+                                <Text style={styles.itemText}>
+                                    {added ? 'Ajouté au calendrier' : 'Ajouter au calendrier'}
+                                </Text>
+                            </Pressable>
+                        )}
+                        {coords && (
+                            <Pressable
+                                onPress={() => run(openMaps)}
+                                style={({ pressed }) => [styles.item, pressed && styles.pressed]}
+                            >
+                                <Ionicons name="map-outline" size={20} color={COLORS.navy} />
+                                <Text style={styles.itemText}>
+                                    {Platform.OS === 'ios' ? 'Ouvrir dans Plans' : 'Ouvrir dans Google Maps'}
+                                </Text>
+                            </Pressable>
+                        )}
                     </Pressable>
                 </Pressable>
             </Modal>
 
             <ErrorPopup error={error} onClose={clearError} />
+            <ErrorPopup error={mapsError} onClose={() => setMapsError(null)} />
         </>
     );
 }
