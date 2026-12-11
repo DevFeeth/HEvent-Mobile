@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { COLORS } from '../constants/colors';
 
+// Mention IA : début du code réalisé avec l'aide de Claude
 // Popup de confirmation animée (achat, paiement) : la carte monte, la coche « rebondit », puis le texte apparaît.
 export default function SuccessPopup({ visible, title, message, buttonLabel = 'Continuer', onClose }) {
     const [card] = useState(() => new Animated.Value(0));
@@ -38,6 +39,7 @@ export default function SuccessPopup({ visible, title, message, buttonLabel = 'C
         opacity: text,
         transform: [{ translateY: text.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }],
     };
+    // Fin du code réalisé avec l'aide de l'IA
 
     return (
         <Modal visible={visible} transparent animationType="fade" statusBarTranslucent onRequestClose={onClose}>

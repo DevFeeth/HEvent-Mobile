@@ -38,6 +38,7 @@ export function validateLoginPassword(value) {
     return value ? null : 'Mot de passe requis';
 }
 
+// Mention IA : début du code réalisé avec l'aide de Claude
 // Mots propres au contexte (nom de l'app, e-mail, prénom, nom) que le mot de passe ne doit pas contenir.
 // Moins de 3 lettres : trop court pour être significatif (ex. « Al »).
 const contextWords = (form) =>
@@ -59,6 +60,7 @@ export function validateNewPassword(value, form = {}) {
     }
     return null;
 }
+// Fin du code réalisé avec l'aide de l'IA
 
 export const validateAddress = (value) => maxLength(value, AUTH_LIMITS.address);
 

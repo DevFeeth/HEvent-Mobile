@@ -1,3 +1,5 @@
+// Mention IA : début du code réalisé avec l'aide de Claude
+
 import { createSlice } from '@reduxjs/toolkit';
 
 const authSlice = createSlice({
@@ -24,3 +26,5 @@ export const selectUser = (state) => state.auth.user;
 export const selectAuthLoading = (state) => state.auth.loading;
 
 export default authSlice.reducer;
+
+// Fin du code réalisé avec l'aide de l'IA

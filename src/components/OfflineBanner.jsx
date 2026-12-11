@@ -1,3 +1,5 @@
+// Mention IA : début du code réalisé avec l'aide de Claude
+
 import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -42,3 +44,5 @@ const styles = StyleSheet.create({
     title: { fontSize: 14, fontWeight: '700', color: COLORS.white },
     message: { fontSize: 12, color: COLORS.white },
 });
+
+// Fin du code réalisé avec l'aide de l'IA

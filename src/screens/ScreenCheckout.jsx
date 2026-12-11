@@ -1,3 +1,5 @@
+// Mention IA : début du code réalisé avec l'aide de Claude
+
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -327,3 +329,5 @@ const styles = StyleSheet.create({
     dim: { opacity: 0.55 },
     pressed: { opacity: 0.8 },
 });
+
+// Fin du code réalisé avec l'aide de l'IA

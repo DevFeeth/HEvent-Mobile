@@ -62,8 +62,7 @@ export async function getDistances(origin, destinations) {
     try {
         const km = await getDrivingDistances(origin, destinations);
         return km.map((distance, i) => distance ?? straightDistance(origin, destinations[i]));
-    } catch (err) {
-        if (__DEV__) console.warn(`Google Routes indisponible (${err.message}) : distances à vol d'oiseau`);
+    } catch {
         return destinations.map((destination) => straightDistance(origin, destination));
     }
 }
