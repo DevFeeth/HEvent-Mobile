@@ -109,6 +109,7 @@ export default function ScreenOrganizer() {
                     <OrganizerEventCard
                         event={item}
                         categoryLabel={categoryLabel(item.category_name)}
+                        onStats={() => navigation.navigate('EventStats', { event: { id: item.id, name: item.name } })}
                         onScan={() => navigation.navigate('ScanQr', { event: { id: item.id, name: item.name } })}
                         onEdit={() => navigation.navigate('EditEvent', { event: item })}
                         onDelete={() => confirmDelete(item)}

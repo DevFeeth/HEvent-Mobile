@@ -6,6 +6,7 @@ import ScreenEditProfile from '../screens/ScreenEditProfile';
 import ScreenScanQr from '../screens/ScreenScanQr';
 import ScreenEditEvent from '../screens/ScreenEditEvent';
 import ScreenCreateEvent from '../screens/ScreenCreateEvent';
+import ScreenEventStats from '../screens/ScreenEventStats';
 
 const Stack = createNativeStackNavigator();
 
@@ -18,6 +19,7 @@ export default function ProfileStack() {
             <Stack.Screen name="ScanQr" component={ScreenScanQr} options={{ animation: 'slide_from_bottom' }} />
             <Stack.Screen name="EditEvent" component={ScreenEditEvent} />
             <Stack.Screen name="CreateEvent" component={ScreenCreateEvent} />
+            <Stack.Screen name="EventStats" component={ScreenEventStats} />
         </Stack.Navigator>
     );
 }

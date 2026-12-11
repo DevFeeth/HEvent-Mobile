@@ -6,7 +6,7 @@ import EventStatusBanner from './EventStatusBanner';
 import { COLORS } from '../constants/colors';
 import { formatDateTime } from '../utils/formatDateTime';
 
-export default function OrganizerEventCard({ event, categoryLabel, onScan, onEdit, onDelete }) {
+export default function OrganizerEventCard({ event, categoryLabel, onStats, onScan, onEdit, onDelete }) {
     return (
         <View style={styles.card}>
             <EventStatusBanner status={event.status} />
@@ -26,6 +26,13 @@ export default function OrganizerEventCard({ event, categoryLabel, onScan, onEdi
                 </View>
 
                 <View style={styles.actions}>
+                    <Pressable
+                        onPress={onStats}
+                        style={({ pressed }) => [styles.action, styles.edit, pressed && styles.pressed]}
+                    >
+                        <Ionicons name="stats-chart-outline" size={16} color={COLORS.navy} />
+                        <Text style={styles.editText}>Statistiques</Text>
+                    </Pressable>
                     <Pressable
                         onPress={onScan}
                         style={({ pressed }) => [styles.action, styles.edit, pressed && styles.pressed]}
@@ -87,12 +94,15 @@ const styles = StyleSheet.create({
         color: COLORS.navyLight,
         opacity: 0.75,
     },
+    // Grille 2 × 2 : quatre boutons sur une ligne ne tiennent pas sur un petit écran
     actions: {
         flexDirection: 'row',
+        flexWrap: 'wrap',
         gap: 10,
     },
     action: {
-        flex: 1,
+        flexGrow: 1,
+        flexBasis: '45%',
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',

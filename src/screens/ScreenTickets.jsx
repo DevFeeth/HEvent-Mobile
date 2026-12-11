@@ -5,7 +5,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 
-import ErrorPopup from '../components/ErrorPopup';
 import LoadingPopup from '../components/LoadingPopup';
 import MyTicketCard from '../components/MyTicketCard';
 import TicketQrModal from '../components/TicketQrModal';
@@ -20,11 +19,6 @@ const TABS = [
     { key: 'active', label: 'Mes billets', section: 'Billets actifs' },
     { key: 'history', label: 'Historique', section: 'Historique' },
 ];
-
-const TRANSFER_NOT_AVAILABLE = {
-    title: 'Pas encore disponible',
-    message: 'Le transfert de billet n’est pas encore disponible.',
-};
 
 const todayUtc = () => {
     const now = new Date();
@@ -54,7 +48,6 @@ function MyTickets({ userId }) {
     const { categoryLabel } = useCategories();
     const [tab, setTab] = useState('active');
     const [shown, setShown] = useState(null);
-    const [error, setError] = useState(null);
 
     const firstFocus = useRef(true);
     useFocusEffect(
@@ -127,7 +120,6 @@ function MyTickets({ userId }) {
                         badge={item.badge}
                         categoryLabel={categoryLabel(item.ticket.ticket_type.event.category_name)}
                         onShow={() => setShown(item.ticket)}
-                        onTransfer={() => setError(TRANSFER_NOT_AVAILABLE)}
                     />
                 )}
                 ListEmptyComponent={
@@ -167,7 +159,6 @@ function MyTickets({ userId }) {
             />
 
             <LoadingPopup visible={loading && !tickets && !loadError} message="Récupération de vos billets." />
-            <ErrorPopup error={error} onClose={() => setError(null)} />
             <TicketQrModal ticket={shown} onClose={() => setShown(null)} />
         </>
     );
