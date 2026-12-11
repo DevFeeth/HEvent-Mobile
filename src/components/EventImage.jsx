@@ -1,3 +1,5 @@
+// Mention IA : début du code réalisé avec l'aide de Claude
+
 import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -25,3 +27,5 @@ const styles = StyleSheet.create({
         backgroundColor: COLORS.navyLight,
     },
 });
+
+// Fin du code réalisé avec l'aide de l'IA

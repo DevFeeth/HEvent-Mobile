@@ -1,3 +1,5 @@
+// Mention IA : début du code réalisé avec l'aide de Claude
+
 // Traduction des refus renvoyés par l'API (texte exact de l'API → titre et message affichés).
 // Utilisé automatiquement par getErrorContent (utils/ApiError.js).
 export const API_MESSAGES = {
@@ -93,3 +95,5 @@ export const API_MESSAGES = {
         message: 'Le nombre de places ne peut pas être inférieur au nombre de billets déjà vendus.',
     },
 };
+
+// Fin du code réalisé avec l'aide de l'IA

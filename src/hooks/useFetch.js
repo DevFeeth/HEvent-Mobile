@@ -19,6 +19,7 @@ export default function useFetch(fetcher, deps = []) {
         controllerRef.current?.abort();
     }, []);
 
+    // Mention IA : début du code réalisé avec l'aide de Claude
     const run = useCallback(
         (runKey) => {
             cancel();
@@ -37,6 +38,7 @@ export default function useFetch(fetcher, deps = []) {
         },
         [cancel]
     );
+    // Fin du code réalisé avec l'aide de l'IA
 
     // Cleanup : écran quitté ou dépendances changées avant la réponse
     useEffect(() => {

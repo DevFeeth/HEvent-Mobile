@@ -28,6 +28,7 @@ function buildQuery(params) {
     return query ? `?${query}` : '';
 }
 
+// Mention IA : début du code réalisé avec l'aide de Claude
 // signal : permet à l'écran d'annuler la requête (ex. écran quitté avant la réponse)
 async function request(method, path, { body, params, signal } = {}) {
     const headers = { Accept: 'application/json' };
@@ -64,6 +65,7 @@ async function request(method, path, { body, params, signal } = {}) {
         clearTimeout(timer);
         signal?.removeEventListener('abort', cancel);
     }
+    // Fin du code réalisé avec l'aide de l'IA
 
     let data = text;
     try {

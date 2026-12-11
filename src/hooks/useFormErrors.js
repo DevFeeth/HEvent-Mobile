@@ -1,3 +1,5 @@
+// Mention IA : début du code réalisé avec l'aide de Claude
+
 import { useState } from 'react';
 
 const ALL = 'all';
@@ -25,3 +27,5 @@ export default function useFormErrors(allErrors) {
 
     return { errors, touch, validateAll, reset };
 }
+
+// Fin du code réalisé avec l'aide de l'IA

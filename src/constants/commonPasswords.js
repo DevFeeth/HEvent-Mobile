@@ -1,3 +1,5 @@
+// Mention IA : début du code réalisé avec l'aide de Claude
+
 // Mots de passe parmi les plus utilisés et les plus présents dans les fuites de données (8 caractères et plus).
 // La norme NIST demande de refuser ce type de mot de passe.
 export const COMMON_PASSWORDS = new Set([
@@ -16,3 +18,5 @@ export const COMMON_PASSWORDS = new Set([
     'testtest', 'user1234', 'login123', 'qazwsxedc', 'zaq12wsx', 'q1w2e3r4', 'a1b2c3d4',
     'belgique', 'belgium1', 'bruxelles', 'namur123', 'henallux',
 ]);
+
+// Fin du code réalisé avec l'aide de l'IA

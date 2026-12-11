@@ -79,7 +79,6 @@ const styles = StyleSheet.create({
         marginBottom: 20,
         borderRadius: 32,
         backgroundColor: COLORS.bar,
-        // Pas d'ombre ni de bordure par défaut autour de la barre
         borderTopWidth: 0,
         elevation: 0,
         shadowOpacity: 0,

@@ -41,6 +41,7 @@ export default function ScreenEventDetail() {
     const { event, distance } = useRoute().params;
     const { categoryLabel } = useCategories();
 
+    // Mention IA : début du code réalisé avec l'aide de Claude
     const user = useSelector(selectUser);
     const ticketData = useSelector(selectTicketTypes(event.id));
     const { refetch } = useStoreLoader(
@@ -122,6 +123,7 @@ export default function ScreenEventDetail() {
             setOrdering(false);
         }
     };
+    // Fin du code réalisé avec l'aide de l'IA
 
     const sameDay = event.start_date === event.end_date;
 
