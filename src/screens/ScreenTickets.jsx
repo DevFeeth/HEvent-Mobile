@@ -9,6 +9,7 @@ import LoadingPopup from '../components/LoadingPopup';
 import MyTicketCard from '../components/MyTicketCard';
 import TicketQrModal from '../components/TicketQrModal';
 import { COLORS } from '../constants/colors';
+import useBiometricLock from '../hooks/useBiometricLock';
 import useCategories from '../hooks/useCategories';
 import useStoreLoader from '../hooks/useStoreLoader';
 import { getMyTickets } from '../services/userService';
@@ -48,6 +49,16 @@ function MyTickets({ userId }) {
     const { categoryLabel } = useCategories();
     const [tab, setTab] = useState('active');
     const [shown, setShown] = useState(null);
+    const { unlock } = useBiometricLock();
+
+    // Avec le verrouillage activé dans le profil, le billet ne s'affiche qu'après l'empreinte / le visage
+    const showTicket = async (ticket) => {
+        try {
+            if (await unlock()) setShown(ticket);
+        } catch {
+            // Capteur indisponible : le billet reste masqué
+        }
+    };
 
     const firstFocus = useRef(true);
     useFocusEffect(
@@ -119,7 +130,7 @@ function MyTickets({ userId }) {
                         ticket={item.ticket}
                         badge={item.badge}
                         categoryLabel={categoryLabel(item.ticket.ticket_type.event.category_name)}
-                        onShow={() => setShown(item.ticket)}
+                        onShow={() => showTicket(item.ticket)}
                     />
                 )}
                 ListEmptyComponent={

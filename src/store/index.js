@@ -5,6 +5,7 @@ import calendarReducer from './calendarSlice';
 import categoriesReducer from './categoriesSlice';
 import eventsReducer from './eventsSlice';
 import networkReducer from './networkSlice';
+import settingsReducer from './settingsSlice';
 import ticketsReducer from './ticketsSlice';
 
 export const store = configureStore({
@@ -14,6 +15,7 @@ export const store = configureStore({
         categories: categoriesReducer,
         network: networkReducer,
         events: eventsReducer,
+        settings: settingsReducer,
         tickets: ticketsReducer,
     },
 });
