@@ -42,6 +42,12 @@
           "calendarPermission": "HEvent ajoute les événements à votre calendrier pour vous les rappeler.",
           "writeOnlyCalendarPermission": "HEvent ajoute les événements à votre calendrier pour vous les rappeler."
         }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "HEvent utilise Face ID pour protéger l’affichage de vos billets."
+        }
       ]
     ]
   }

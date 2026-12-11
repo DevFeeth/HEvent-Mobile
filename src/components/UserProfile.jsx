@@ -1,18 +1,37 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 
 import ErrorPopup from './ErrorPopup';
 import { COLORS } from '../constants/colors';
+import useBiometricLock from '../hooks/useBiometricLock';
 import { canOrganize } from '../utils/roles';
+
+const BIOMETRIC_ERROR = {
+    title: 'Biométrie indisponible',
+    message: 'Impossible de modifier le verrouillage des billets. Réessayez.',
+};
 
 const initials = (user) => `${user.first_name?.[0] ?? ''}${user.last_name?.[0] ?? ''}`.toUpperCase();
 
 export default function UserProfile({ user, onLogout }) {
     const [error, setError] = useState(null);
     const navigation = useNavigation();
+    const biometric = useBiometricLock();
+    const [switching, setSwitching] = useState(false);
+
+    const toggleBiometric = async (value) => {
+        setSwitching(true);
+        try {
+            await biometric.setEnabled(value);
+        } catch {
+            setError(BIOMETRIC_ERROR);
+        } finally {
+            setSwitching(false);
+        }
+    };
 
     const memberSince = new Date(user.created_at).getFullYear();
 
@@ -63,6 +82,29 @@ export default function UserProfile({ user, onLogout }) {
                             <InfoRow icon={row.icon} label={row.label} value={row.value} />
                         </View>
                     ))}
+                </View>
+
+                <Text style={styles.sectionTitle}>Paramètres</Text>
+                <View style={[styles.card, styles.linkRow, biometric.available === false && styles.disabled]}>
+                    <View style={styles.rowIcon}>
+                        <Ionicons name="finger-print-outline" size={18} color={COLORS.navy} />
+                    </View>
+                    <View style={styles.rowText}>
+                        <Text style={styles.rowValue}>Verrouiller mes billets</Text>
+                        <Text style={styles.rowLabel}>
+                            {biometric.available === false
+                                ? 'Biométrie non disponible sur ce téléphone'
+                                : 'Empreinte ou visage demandé pour afficher un billet'}
+                        </Text>
+                    </View>
+                    <Switch
+                        value={biometric.enabled}
+                        onValueChange={toggleBiometric}
+                        disabled={!biometric.available || switching}
+                        trackColor={{ false: COLORS.bar, true: COLORS.navy }}
+                        thumbColor={COLORS.white}
+                        ios_backgroundColor={COLORS.bar}
+                    />
                 </View>
 
                 {canOrganize(user) && (
@@ -250,5 +292,8 @@ const styles = StyleSheet.create({
     },
     pressed: {
         opacity: 0.8,
+    },
+    disabled: {
+        opacity: 0.5,
     },
 });
