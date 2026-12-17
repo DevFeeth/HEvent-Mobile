@@ -85,6 +85,19 @@ export default function UserProfile({ user, onLogout }) {
                 </View>
 
                 <Text style={styles.sectionTitle}>Paramètres</Text>
+                <Pressable
+                    onPress={() => navigation.navigate('ChangePassword')}
+                    style={({ pressed }) => [styles.card, styles.linkRow, pressed && styles.pressed]}
+                >
+                    <View style={styles.rowIcon}>
+                        <Ionicons name="key-outline" size={18} color={COLORS.navy} />
+                    </View>
+                    <View style={styles.rowText}>
+                        <Text style={styles.rowValue}>Changer mon mot de passe</Text>
+                        <Text style={styles.rowLabel}>Mettre à jour le mot de passe de mon compte</Text>
+                    </View>
+                    <Ionicons name="chevron-forward" size={20} color={COLORS.navyLight} />
+                </Pressable>
                 <View style={[styles.card, styles.linkRow, biometric.available === false && styles.disabled]}>
                     <View style={styles.rowIcon}>
                         <Ionicons name="finger-print-outline" size={18} color={COLORS.navy} />

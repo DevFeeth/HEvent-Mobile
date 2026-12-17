@@ -46,6 +46,18 @@ export const API_MESSAGES = {
         title: 'Annulation impossible',
         message: 'Seul un billet valide peut être annulé.',
     },
+    'No active account exists with this email': {
+        title: 'Compte introuvable',
+        message: 'Aucun compte actif n’existe avec cet e-mail.',
+    },
+    'A ticket cannot be transferred to its current owner': {
+        title: 'Transfert impossible',
+        message: 'Vous ne pouvez pas vous transférer votre propre billet.',
+    },
+    'This ticket is not transferable': {
+        title: 'Transfert impossible',
+        message: 'Ce billet ne peut plus être transféré.',
+    },
 
     // Commandes et paiement
     'Not enough tickets available': {
