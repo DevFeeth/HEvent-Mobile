@@ -98,7 +98,7 @@ export default function UserProfile({ user, onLogout }) {
                     </View>
                     <Ionicons name="chevron-forward" size={20} color={COLORS.navyLight} />
                 </Pressable>
-                <View style={[styles.card, styles.linkRow, biometric.available === false && styles.disabled]}>
+                <View style={[styles.card, styles.linkRow, styles.spaced, biometric.available === false && styles.disabled]}>
                     <View style={styles.rowIcon}>
                         <Ionicons name="finger-print-outline" size={18} color={COLORS.navy} />
                     </View>
@@ -279,6 +279,7 @@ const styles = StyleSheet.create({
         gap: 12,
         paddingVertical: 14,
     },
+    spaced: { marginTop: 10 },
     separator: {
         height: 1,
         backgroundColor: COLORS.border,
