@@ -5,13 +5,17 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 
+import ErrorPopup from '../components/ErrorPopup';
 import LoadingPopup from '../components/LoadingPopup';
 import MyTicketCard from '../components/MyTicketCard';
+import SuccessPopup from '../components/SuccessPopup';
 import TicketQrModal from '../components/TicketQrModal';
+import TicketTransferPopup from '../components/TicketTransferPopup';
 import { COLORS } from '../constants/colors';
 import useBiometricLock from '../hooks/useBiometricLock';
 import useCategories from '../hooks/useCategories';
 import useStoreLoader from '../hooks/useStoreLoader';
+import { transferTicket } from '../services/ticketService';
 import { getMyTickets } from '../services/userService';
 import { selectUser } from '../store/authSlice';
 import { selectMyTickets, setMyTickets } from '../store/ticketsSlice';
@@ -49,14 +53,34 @@ function MyTickets({ userId }) {
     const { categoryLabel } = useCategories();
     const [tab, setTab] = useState('active');
     const [shown, setShown] = useState(null);
+    const [toTransfer, setToTransfer] = useState(null);
+    const [transferring, setTransferring] = useState(false);
+    const [transferError, setTransferError] = useState(null);
+    const [transferredTo, setTransferredTo] = useState(null);
     const { unlock } = useBiometricLock();
 
-    // Avec le verrouillage activé dans le profil, le billet ne s'affiche qu'après l'empreinte / le visage
-    const showTicket = async (ticket) => {
+    // Avec le verrouillage activé dans le profil, le billet ne s'affiche (ou ne se transfère) qu'après l'empreinte / le visage
+    const withUnlock = async (action) => {
         try {
-            if (await unlock()) setShown(ticket);
+            if (await unlock()) action();
         } catch {
-            // Capteur indisponible : le billet reste masqué
+            // Capteur indisponible : rien ne s'ouvre
+        }
+    };
+    const showTicket = (ticket) => withUnlock(() => setShown(ticket));
+
+    const confirmTransfer = async (email) => {
+        const ticket = toTransfer;
+        setToTransfer(null);
+        setTransferring(true);
+        try {
+            await transferTicket(ticket.id, email);
+            setTransferredTo(email);
+            refetch();
+        } catch (err) {
+            setTransferError(err);
+        } finally {
+            setTransferring(false);
         }
     };
 
@@ -131,6 +155,7 @@ function MyTickets({ userId }) {
                         badge={item.badge}
                         categoryLabel={categoryLabel(item.ticket.ticket_type.event.category_name)}
                         onShow={() => showTicket(item.ticket)}
+                        onTransfer={() => withUnlock(() => setToTransfer(item.ticket))}
                     />
                 )}
                 ListEmptyComponent={
@@ -171,6 +196,21 @@ function MyTickets({ userId }) {
 
             <LoadingPopup visible={loading && !tickets && !loadError} message="Récupération de vos billets." />
             <TicketQrModal ticket={shown} onClose={() => setShown(null)} />
+            <TicketTransferPopup
+                key={toTransfer?.id}
+                ticket={toTransfer}
+                onConfirm={confirmTransfer}
+                onCancel={() => setToTransfer(null)}
+            />
+            <LoadingPopup visible={transferring} title="Transfert..." />
+            <ErrorPopup error={transferError} onClose={() => setTransferError(null)} />
+            <SuccessPopup
+                visible={!!transferredTo}
+                title="Billet transféré"
+                message={`Le billet est maintenant sur le compte ${transferredTo}.`}
+                buttonLabel="Terminer"
+                onClose={() => setTransferredTo(null)}
+            />
         </>
     );
 }
