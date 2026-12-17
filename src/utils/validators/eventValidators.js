@@ -123,3 +123,35 @@ export const ticketTypeRules = (sold = 0) => ({
 });
 
 export const TICKET_TYPE_RULES = ticketTypeRules();
+
+// Codes promo : mêmes limites que le validateur de l'API
+export const PROMO_LIMITS = { code: 50 };
+
+const optionalAmount = (value) => {
+    const v = clean(value).replace(',', '.');
+    if (!v) return null;
+    return PRICE_REGEX.test(v) ? null : 'Montant invalide (ex. 12,50)';
+};
+
+export const PROMO_CODE_RULES = {
+    code: (value) => {
+        if (!clean(value)) return 'Code requis';
+        return /^[A-Z0-9_-]+$/i.test(clean(value)) ? null : 'Lettres, chiffres, - et _ uniquement';
+    },
+    discount_value: (value, form) => {
+        const v = clean(value).replace(',', '.');
+        if (!v) return 'Réduction requise';
+        if (!PRICE_REGEX.test(v) || Number(v) <= 0) return 'Valeur invalide (ex. 10 ou 5,50)';
+        if (form.discount_type === 'PERCENTAGE' && Number(v) > 100) return '100 % maximum';
+        return null;
+    },
+    start_date: validateDate,
+    end_date: (value, form) => {
+        const error = validateDate(value);
+        if (error) return error;
+        const start = parseDateInput(form.start_date);
+        return start && parseDateInput(value) < start ? 'La fin doit être après le début' : null;
+    },
+    max_uses: (value) => (clean(value) && !(Number(value) >= 1) ? 'Au moins 1' : null),
+    min_order_amount: optionalAmount,
+};

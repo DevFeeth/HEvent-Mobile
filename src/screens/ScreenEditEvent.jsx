@@ -8,6 +8,7 @@ import ConfirmPopup from '../components/ConfirmPopup';
 import ErrorPopup from '../components/ErrorPopup';
 import EventForm from '../components/EventForm';
 import LoadingPopup from '../components/LoadingPopup';
+import PromoCodeSection from '../components/PromoCodeSection';
 import TicketTypeSection from '../components/TicketTypeSection';
 import { COLORS } from '../constants/colors';
 import useEventForm from '../hooks/useEventForm';
@@ -84,6 +85,7 @@ export default function ScreenEditEvent() {
                 onCancel={() => navigation.goBack()}
             >
                 <TicketTypeSection event={event} />
+                <PromoCodeSection event={event} />
             </EventForm>
 
             <LoadingPopup visible={submitting} title="Enregistrement..." />

@@ -213,7 +213,7 @@ function DateTimeRow({ dateLabel, date, time, onChangeDate, onChangeTime, onBlur
     );
 }
 
-function Chip({ label, selected, onPress }) {
+export function Chip({ label, selected, onPress }) {
     return (
         <Pressable
             onPress={onPress}
